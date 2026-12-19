@@ -10,6 +10,11 @@ Levi Launcher native mod (Minecraft Bedrock Android). MOD_ID `look_at_the_sky`, 
   5 Dusk Horizon, 6 Void Abyss, 7 Blood Moon, 8 Solar Flare, 9 Prism Shard, 10 Hex Barrier.
 - Floating stars (toggle, no keybind): random-drifting star sprites with a fading trail;
   own 2 colors (core/trail), size, trail length and speed, all sliders/colors in the menu.
+- UI safe zone (top/bottom sliders) + Depth-aware sky (experimental toggle): added in v0.2.0
+  to address the reported "sky draws over the HUD" bug - see Detail.md for why it happens
+  and why these two are tunable in the menu instead of one fixed value.
+- v0.2.0 also gave every one of the 11 sky modes continuous motion (2 of them, Dusk Horizon
+  and Hex Barrier, previously had none) plus a shared subtle brightness shimmer.
 - All settings live in the standard Levi Launcher mod menu via `pl::modmenu` - no custom UI.
 
 ## How it draws (important - read Detail.md)

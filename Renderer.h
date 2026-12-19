@@ -20,6 +20,13 @@ struct RenderState {
   std::atomic<int> skyMode{0};
   std::atomic<std::uint32_t> skyColor1{0x0e5c4fffu};
   std::atomic<std::uint32_t> skyColor2{0xbdf5ddffu};
+  // Fraction of screen height, from top/bottom, where the overlay fades to 0 alpha so it
+  // doesn't paint over the HUD icon row (top) or hotbar (bottom). See Detail.md.
+  std::atomic<float> uiSafeTop{0.12f};
+  std::atomic<float> uiSafeBottom{0.35f};
+  // Experimental: also depth-test the overlay quad (GL_GEQUAL vs far=1.0) so it skips any
+  // pixel something already wrote depth into. Unverified on device - see Detail.md.
+  std::atomic<bool> depthAwareSky{false};
   std::atomic<bool> starEnabled{false};
   std::atomic<std::uint32_t> starColor1{0xfbbf24ffu};
   std::atomic<std::uint32_t> starColor2{0x67e8f9ffu};
@@ -62,6 +69,7 @@ private:
   bool mGLReady = false;
   unsigned mSkyProgram = 0, mSkyVBO = 0;
   int mSkyAPos = -1, mSkyUColor1 = -1, mSkyUColor2 = -1, mSkyUTime = -1, mSkyUMode = -1;
+  int mSkyUSafeTop = -1, mSkyUSafeBottom = -1;
   unsigned mDotProgram = 0, mDotVBO = 0;
   int mDotAPos = -1, mDotAColor = -1;
   std::vector<Vertex> mDotVerts;

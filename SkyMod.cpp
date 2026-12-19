@@ -97,6 +97,45 @@ std::string buildSchemaJson() {
   }
   {
     ConfigNodeV2 n;
+    n.id = "uiSafeTop";
+    n.key = "uiSafeTop";
+    n.category = "sky";
+    n.title = "UI safe zone (top)";
+    n.description = "Raise if the sky still paints over your top HUD bar/icons.";
+    n.type = ConfigControlTypeV2::SliderFloat;
+    n.defaultValue = "0.12";
+    n.minValue = "0.0";
+    n.maxValue = "0.3";
+    n.step = "0.01";
+    b.node(std::move(n));
+  }
+  {
+    ConfigNodeV2 n;
+    n.id = "uiSafeBottom";
+    n.key = "uiSafeBottom";
+    n.category = "sky";
+    n.title = "UI safe zone (bottom)";
+    n.description = "Protects the hotbar area.";
+    n.type = ConfigControlTypeV2::SliderFloat;
+    n.defaultValue = "0.35";
+    n.minValue = "0.0";
+    n.maxValue = "0.6";
+    n.step = "0.01";
+    b.node(std::move(n));
+  }
+  {
+    ConfigNodeV2 n;
+    n.id = "depthAwareSky";
+    n.key = "depthAwareSky";
+    n.category = "sky";
+    n.title = "Depth-aware sky (experimental)";
+    n.description = "Unverified - turn off if the sky disappears entirely.";
+    n.type = ConfigControlTypeV2::Toggle;
+    n.defaultValue = "false";
+    b.node(std::move(n));
+  }
+  {
+    ConfigNodeV2 n;
     n.id = "starEnabled";
     n.key = "starEnabled";
     n.category = "star";
@@ -188,6 +227,9 @@ void SkyMod::applyConfig() {
   st.skyMode = std::clamp(c.skyMode, 0, 10);
   st.skyColor1 = parseHexColor(c.skyColor1, 0x0e5c4fffu);
   st.skyColor2 = parseHexColor(c.skyColor2, 0xbdf5ddffu);
+  st.uiSafeTop = std::clamp(c.uiSafeTop, 0.0f, 0.3f);
+  st.uiSafeBottom = std::clamp(c.uiSafeBottom, 0.0f, 0.6f);
+  st.depthAwareSky = c.depthAwareSky;
   st.starEnabled = c.starEnabled;
   st.starColor1 = parseHexColor(c.starColor1, 0xfbbf24ffu);
   st.starColor2 = parseHexColor(c.starColor2, 0x67e8f9ffu);
@@ -216,6 +258,12 @@ void SkyMod::onConfigChanged(const std::string &key, const std::string &v) {
       if (isValidHexColor(v)) c.skyColor1 = v;
     } else if (key == "skyColor2") {
       if (isValidHexColor(v)) c.skyColor2 = v;
+    } else if (key == "uiSafeTop") {
+      c.uiSafeTop = std::clamp(std::stof(v), 0.0f, 0.3f);
+    } else if (key == "uiSafeBottom") {
+      c.uiSafeBottom = std::clamp(std::stof(v), 0.0f, 0.6f);
+    } else if (key == "depthAwareSky") {
+      c.depthAwareSky = asBool(v);
     } else if (key == "starEnabled") {
       c.starEnabled = asBool(v);
     } else if (key == "starColor1") {
